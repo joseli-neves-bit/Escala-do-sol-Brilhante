@@ -1,7 +1,17 @@
-# Escala-do-sol-Brilhante
-Duas versões de mudanças de escala de Sol com Nuvens projeto Khan academy
-1° 
+# Projeto: Sol e Nuvens 🌞☁️
 
+Este projeto foi desenvolvido como parte dos desafios de programação da **Khan Academy**.  
+O objetivo é desenhar um sol com raios e algumas nuvens no céu, utilizando funções e transformações gráficas (`translate`, `scale`, `pushMatrix`, `popMatrix`).  
+
+O sol é desenhado com a função `drawSun()`, que cria tanto o círculo central quanto os raios solares.  
+As nuvens são desenhadas com a função `drawCloud()`, posicionadas em diferentes locais da tela.  
+O fator de escala (`scaleF`) é usado para aumentar ou diminuir o tamanho do sol, mantendo-o centralizado no centro da tela.
+
+---
+
+## 🧩 Código completo
+
+```javascript
 angleMode = "degrees";
 var backgroundColor = color(135, 206, 250);
 var sunColor = color(255, 255, 0);
@@ -23,106 +33,46 @@ var drawSunRay = function() {
 };
 
 var drawSun = function() {
-    //draw sun rays
-    for ( var i=0; i<360; i += 15) { 
+    // desenhar raios do sol
+    for (var i = 0; i < 360; i += 15) {
         pushMatrix();
-        translate(width/2, height/2);
+        translate(200,200);   // centro da tela
         rotate(i);
         drawSunRay();
         popMatrix();
     }
     
-    //draw center of sun
+    // desenhar centro do sol
     fill(sunColor);
     stroke(sunStrokeColor);
-    ellipse(width/2, height/2, sunDiameter, sunDiameter);
+    ellipse(200,200, sunDiameter, sunDiameter);
 };
 
-//draw background
+// fundo
 background(backgroundColor);
 
-//draw sun
-drawSun();
+// fator de escala
+var scaleF = 1.5;
 
-//draw clouds
+pushMatrix();
+// corrigir deslocamento causado pela escala
+translate(-200 * (scaleF - 1), -200 * (scaleF - 1));
+// levar o sol para o centro da tela
+translate(200, 200);
+// aplicar escala
+scale(scaleF);
+// desenhar o sol
+drawSun();
+popMatrix();
+
+// nuvem 1
 pushMatrix();
 translate(100, 100);
 drawCloud();
 popMatrix();
 
-// desenhar nuvem 2
+// nuvem 2
 pushMatrix();
 translate(300,150);
 drawCloud();
 popMatrix();
-
-2° # Sol e Nuvens 🌞☁️
-
-Projeto feito no Khan Academy/ProcessingJS para desenhar um sol com raios e nuvens.
-
-## Como funciona
-- Usa `drawSun()` para desenhar o sol e seus raios.
-- Usa `drawCloud()` para desenhar nuvens.
-- Aplica `scaleF` para aumentar ou diminuir o sol mantendo-o centralizado.
-
-angleMode = "degrees";
-var backgroundColor = color(135, 206, 250);
-var sunColor = color(255, 255, 0);
-var sunStrokeColor = color(200, 200, 0);
-var sunDiameter = 100;
-
-var drawCloud = function() {
-    noStroke();
-    fill(255, 255, 255);
-    ellipse(0, 0, 126, 97);
-    ellipse(60, 0, 70, 60);
-    ellipse(-60, 0, 70, 60);
-};
-
-var drawSunRay = function() {
-    fill(sunColor);
-    noStroke();
-    triangle(0, 90, -40, 0, 40, 0);
-};
-
-var drawSun = function() {
-    //draw sun rays
-    for ( var i=0; i<360; i += 15) { 
-        pushMatrix();
-        translate(200,200);
-        rotate(i);
-        drawSunRay();
-        popMatrix();
-    }
-    
-    //draw center of sun
-    fill(sunColor);
-    stroke(sunStrokeColor);
-    ellipse(0,0, sunDiameter, sunDiameter);
-};
-
-//draw background
-background(backgroundColor);
-
-// fator de escala (aumenta o sol em 50%)
-var scaleF = 1.5;
-
-pushMatrix();
-// parte 1: corrigir o deslocamento causado pela escala
-translate(-200*(scaleF-1), -200*(scaleF -1));
-scale(scaleF);
-drawSun();
-popMatrix();
-
-//draw clouds
-pushMatrix();
-translate(200, 200);
-drawCloud();
-popMatrix();
-
-// desenhar nuvem 2
-pushMatrix();
-translate(300,150);
-drawCloud();
-popMatrix();
-
